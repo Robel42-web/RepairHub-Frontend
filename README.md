@@ -1,351 +1,325 @@
-================================================================================
+<div align="center">
 
-REPAIRHUB — PLATAFORMA MULTIEMPRESA PARA TALLERES Y CENTROS DE SERVICIO
 
-================================================================================
 
+# 🔧 RepairHub — Frontend
 
 
-1. DESCRIPCIÓN GENERAL DEL PROYECTO
 
---------------------------------------------------------------------------------
+**Plataforma multiempresa para talleres de reparación y centros de servicio técnico**
 
-RepairHub es una aplicación web integral diseñada para la gestión operativa de
 
-talleres de reparación y centros de servicio técnico (cómputo, telefonía,
 
-mecánica, electrónica y línea blanca).
+[![React](https://img.shields.io/badge/React-18+-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 
+[![Vite](https://img.shields.io/badge/Vite-Bundler-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-El sistema opera bajo una arquitectura multinegocio (multi-tenant), permitiendo
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://frontend-final-boss.vercel.app)
 
-que un mismo gerente o administrador gestione múltiples establecimientos de
 
-forma completamente aislada desde una sola cuenta, a la vez que ofrece un portal
 
-público para que los clientes consulten talleres, agenden citas y den
+[🌐 Ver Demo en Producción](https://frontend-final-boss.vercel.app) · [🐛 Reportar un Problema](https://github.com/Robel42-web/RepairHub-Frontend/issues)
 
-seguimiento en tiempo real a sus órdenes de reparación.
 
 
+</div>
 
 
 
-2. ARQUITECTURA Y STACK TECNOLÓGICO
+---
 
---------------------------------------------------------------------------------
 
-- Frontend:
 
-  * React (Vite)
+## 📋 Descripción General
 
-  * React Router DOM (enrutamiento SPA)
 
-  * Tailwind CSS (diseño responsivo e interfaz moderna)
 
-  * Lucide React (iconografía)
+**RepairHub** es una aplicación web integral diseñada para digitalizar la operación de talleres de reparación y centros de servicio técnico (cómputo, telefonía, mecánica, electrónica y línea blanca).
 
-  * Axios (cliente HTTP con soporte de credenciales y cookies HttpOnly)
 
-  * Hosting y Proxy Inverso: Vercel (vercel.json)
 
+El sistema opera bajo una **arquitectura multinegocio (multi-tenant)** que permite a un mismo administrador gestionar múltiples talleres de forma completamente aislada desde una sola cuenta, ofreciendo además un **portal público** donde los clientes pueden explorar establecimientos, agendar citas y dar seguimiento en tiempo real a sus órdenes de servicio.
 
 
-- Backend:
 
-  * Laravel (PHP) — API RESTful
+---
 
-  * Laravel Sanctum (autenticación basada en sesiones/cookies HttpOnly)
 
-  * Laravel Socialite (autenticación federada con Google OAuth 2.0)
 
-  * Base de datos relacional en la nube (PostgreSQL / Supabase)
+## ✨ Características Principales
 
-  * Hosting API: Render
 
 
+### 🌐 Portal Público (Clientes)
 
+* **Directorio de Talleres:** Exploración de establecimientos activos con filtros por categoría y disponibilidad en tiempo real.
 
+* **Perfil Público por Taller (`/t/:slug`):** Horarios de atención configurables, descripción de especialidades, contacto, ubicación y catálogo de servicios.
 
-3. CARACTERÍSTICAS Y MÓDULOS PRINCIPALES
+* **Agendamiento en Línea:** Formulario para solicitud de citas directamente desde la página pública del taller.
 
---------------------------------------------------------------------------------
+* **Rastreo de Órdenes:** Consulta del estado de reparación mediante código de seguimiento (ej. `RH-2026-084`) para revisar diagnósticos, evidencias y autorizar presupuestos.
 
-A. Portal Público (Acceso libre para clientes):
 
-   - Directorio de talleres activos con filtros por categoría y disponibilidad.
 
-   - Página pública individual por establecimiento (/t/:slug) con horarios de
+### 🔐 Autenticación y Seguridad
 
-     atención, descripción, ubicación, contacto y catálogo de servicios.
+* **Acceso Dual:** Inicio de sesión y registro con credenciales tradicionales o mediante **Google OAuth 2.0**.
 
-   - Formulario en línea para solicitud y agendamiento de citas.
+* **Proxy Inverso en Producción:** Canalización de rutas `/api/*`, `/sanctum/*` y `/auth/google*` a través del dominio público de Vercel para garantizar la persistencia de cookies `HttpOnly`.
 
-   - Consulta pública de órdenes de servicio mediante código de seguimiento
 
-     (ej. RH-2026-084) para visualizar diagnósticos, evidencias y autorizar
 
-     presupuestos.
+### 📊 Panel Administrativo Multinegocio (Dashboard)
 
+* **Aislamiento por Establecimiento Activo:** Selector global que filtra métricas, citas, órdenes, clientes, servicios y técnicos según el taller seleccionado.
 
+* **Resumen Operativo Dinámico:** Contadores reales (iniciando en `0` para talleres nuevos) de citas pendientes, órdenes en proceso y clientes registrados.
 
-B. Autenticación y Control de Acceso:
+* **Flujo de Citas y Órdenes:** Confirmación de solicitudes y conversión directa de citas a órdenes de servicio.
 
-   - Registro e inicio de sesión tradicional (correo y contraseña).
+* **Gestión Integral del Establecimiento:**
 
-   - Inicio de sesión con Google OAuth 2.0 canalizado a través del proxy del
+  * Registro de múltiples talleres bajo una misma cuenta.
 
-     dominio público para garantizar la persistencia de cookies de sesión.
+  * Configuración personalizada de horarios de apertura y cierre por día.
 
-   - Navegación directa de retorno al directorio público desde Login y Registro.
+  * Administración de catálogo de servicios (precios base y duración estimada).
 
+  * Vinculación y desactivación de técnicos mediante correo registrado.
 
+  * **Baja Segura de Taller Individual:** Eliminación lógica (`SoftDeletes`) únicamente del establecimiento activo mediante doble confirmación por nombre, sin afectar los demás negocios del usuario.
 
-C. Panel Administrativo (Dashboard Multinegocio):
 
-   - Selector de Establecimiento Activo: Aísla todos los conteos, citas,
 
-     órdenes, clientes, servicios y técnicos al taller seleccionado.
+---
 
-   - Resumen Operativo: Métricas en tiempo real (iniciando en 0 para talleres
 
-     nuevos) sobre citas pendientes, órdenes activas y clientes registrados.
 
-   - Gestión de Citas: Confirmación de solicitudes y conversión directa a
+## 🛠️ Stack Tecnológico
 
-     órdenes de servicio.
 
-   - Órdenes de Servicio: Seguimiento técnico por estados, asignación de
 
-     técnicos, cotizaciones y evidencias.
+| Capa | Tecnología | Propósito |
 
-   - Administración de Establecimientos:
+| :--- | :--- | :--- |
 
-     * Registro de múltiples talleres bajo una misma cuenta de gerente.
+| **Librería UI** | React + Vite | Interfaz reactiva SPA de alto rendimiento |
 
-     * Configuración de horarios de atención por día de la semana.
+| **Enrutamiento** | React Router DOM | Navegación pública y rutas protegidas del dashboard |
 
-     * Gestión de catálogo de servicios (precios base y tiempos estimados).
+| **Estilos** | Tailwind CSS + Lucide Icons | Diseño responsivo, limpio y moderno |
 
-     * Vinculación y desactivación de equipo de técnicos.
+| **Cliente HTTP** | Axios | Peticiones REST con `withCredentials: true` |
 
-     * Baja segura de establecimiento individual: Permite dar de baja
+| **Backend API** | Laravel + Sanctum + Socialite | API RESTful, sesiones HttpOnly y Google OAuth |
 
-       únicamente el taller activo mediante doble confirmación (validación del
+| **Infraestructura** | Vercel + Render + Supabase | Hosting frontend con proxy, API y PostgreSQL |
 
-       nombre exacto y borrado lógico/SoftDeletes) sin afectar los demás
 
-       establecimientos del usuario.
 
+---
 
 
 
+## 📁 Estructura del Proyecto
 
-4. ESTRUCTURA DE DIRECTORIOS (FRONTEND)
 
---------------------------------------------------------------------------------
 
-Proyecto_Final_Front/
+```text
 
-├── public/                     # Recursos estáticos públicos
+RepairHub-Frontend/
+
+├── public/                        # Archivos estáticos públicos
 
 ├── src/
 
-│   ├── components/             # Componentes reutilizables (AuthShowcase, etc.)
+│   ├── components/                # Componentes reutilizables (AuthShowcase, etc.)
 
-│   ├── context/                # Contextos globales (AuthContext, etc.)
+│   ├── context/                   # Estado global de autenticación (AuthContext)
 
 │   ├── pages/
 
 │   │   ├── auth/
 
-│   │   │   ├── Login.jsx       # Inicio de sesión (credenciales + Google OAuth)
+│   │   │   ├── Login.jsx          # Inicio de sesión (Email/Password y Google OAuth)
 
-│   │   │   └── Registro.jsx    # Registro de nuevos gerentes/usuarios
+│   │   │   └── Registro.jsx       # Registro de nuevos administradores
 
 │   │   ├── dashboard/
 
-│   │   │   ├── Resumen.jsx         # Métricas y resumen del taller activo
+│   │   │   ├── Resumen.jsx        # Métricas y resumen operativo del taller activo
 
-│   │   │   ├── Establecimiento.jsx # Configuración, horarios, servicios,
+│   │   │   ├── Establecimiento.jsx# Datos, horarios, servicios, técnicos y baja
 
-│   │   │   │                       # técnicos y baja individual del taller
+│   │   │   ├── Citas.jsx          # Gestión de citas y conversión a órdenes
 
-│   │   │   ├── Citas.jsx           # Gestión y conversión de citas
+│   │   │   ├── Ordenes.jsx        # Control de órdenes de reparación
 
-│   │   │   ├── Ordenes.jsx         # Control de órdenes de reparación
+│   │   │   └── Clientes.jsx       # Directorio de clientes y equipos
 
-│   │   │   └── Clientes.jsx        # Directorio de clientes y equipos
-
-│   │   └── public/             # Directorio público, perfil de taller y rastreo
+│   │   └── public/                # Directorio público, perfil de taller y rastreo
 
 │   ├── services/
 
-│   │   └── api.js              # Instancia de Axios (withCredentials: true)
+│   │   └── api.js                 # Configuración centralizada de Axios
 
-│   ├── App.jsx                 # Definición de rutas y estado multinegocio
+│   ├── App.jsx                    # Enrutador principal y estado multinegocio
 
-│   └── main.jsx                # Punto de entrada de la aplicación
+│   └── main.jsx                   # Punto de entrada de React
 
 ├── index.html
 
 ├── package.json
 
-├── vite.config.js              # Configuración de Vite y proxy local
+├── vite.config.js                 # Configuración de servidor y proxy local
 
-└── vercel.json                 # Reglas de rewrite y headers para producción
+└── vercel.json                    # Reglas de rewrite y cabeceras para producción
 
+```
 
 
 
+---
 
-5. REQUISITOS PREVIOS E INSTALACIÓN LOCAL
 
---------------------------------------------------------------------------------
 
-Requisitos:
+## 🚀 Instalación y Ejecución Local
 
-- Node.js >= 18.x
 
-- npm >= 9.x
 
-- Backend de RepairHub corriendo localmente o accesible vía URL
+### 1. Clonar el repositorio
 
+```bash
 
+git clone https://github.com/Robel42-web/RepairHub-Frontend.git
 
-Pasos para ejecutar en local:
+cd RepairHub-Frontend
 
-1. Clonar el repositorio:
+```
 
-   git clone https://github.com/Robel42-web/Frontend_FINAL_BOSS.git
 
-   cd Frontend_FINAL_BOSS
 
+### 2. Instalar dependencias
 
+```bash
 
-2. Instalar dependencias:
+npm install
 
-   npm install
+```
 
 
 
-3. Iniciar el servidor de desarrollo:
+### 3. Levantar el entorno de desarrollo
 
-   npm run dev
+```bash
 
+npm run dev
 
+```
 
-4. Compilar para producción:
 
-   npm run build
 
+### 4. Compilar para producción
 
+```bash
 
+npm run build
 
+```
 
-6. CONFIGURACIÓN DE PROXY Y DESPLIEGUE EN PRODUCCIÓN (VERCEL + RENDER)
 
---------------------------------------------------------------------------------
 
-Dado que la autenticación utiliza cookies de sesión HttpOnly (Sanctum) y flujo
+---
 
-OAuth 2.0 con Google, el archivo `vercel.json` actúa como proxy inverso para que
 
-las peticiones `/api/*`, `/sanctum/*` y `/auth/google*` compartan el mismo
 
-dominio público del frontend y evitar conflictos de cookies entre dominios:
+## ⚙️ Arquitectura de Proxy en Producción (`vercel.json`)
 
 
 
-- Reescrituras (rewrites):
+Para mantener las cookies de sesión `HttpOnly` de Laravel Sanctum y el estado `state` de Google OAuth bajo el mismo dominio público de Vercel, `vercel.json` redirige internamente las peticiones hacia la API en Render:
 
-  * /auth/google/callback -> https://repairhub-api-1zjp.onrender.com/auth/google/callback
 
-  * /auth/google          -> https://repairhub-api-1zjp.onrender.com/auth/google
 
-  * /api/:path*           -> https://repairhub-api-1zjp.onrender.com/api/:path*
+| Ruta en Frontend (Vercel) | Destino en Backend (Render) | Caché |
 
-  * /sanctum/:path*       -> https://repairhub-api-1zjp.onrender.com/sanctum/:path*
+| :--- | :--- | :--- |
 
-  * /(.*)                 -> /index.html
+| `/auth/google` | `https://repairhub-api-1zjp.onrender.com/auth/google` | `no-store` |
 
+| `/auth/google/callback` | `https://repairhub-api-1zjp.onrender.com/auth/google/callback` | `no-store` |
 
+| `/api/:path*` | `https://repairhub-api-1zjp.onrender.com/api/:path*` | Desactivado |
 
-- Encabezados (headers):
+| `/sanctum/:path*` | `https://repairhub-api-1zjp.onrender.com/sanctum/:path*` | Desactivado |
 
-  * Desactiva el caché en rutas de API, Sanctum y OAuth (`no-store` /
+| `/(.*)` | `/index.html` | SPA Fallback |
 
-    `x-vercel-enable-rewrite-caching: 0`) para asegurar que cada estado de
 
-    sesión y token CSRF sea fresco.
 
+---
 
 
 
+## 🔌 Endpoints Principales Consumidos
 
-7. ENDPOINTS PRINCIPALES CONSUMIDOS POR EL FRONTEND
 
---------------------------------------------------------------------------------
 
-Autenticación:
+<details>
 
-- GET    /sanctum/csrf-cookie                       Inicializa protección CSRF
+<summary><b>Ver listado completo de endpoints de la API</b></summary>
 
-- POST   /api/login                                 Inicio de sesión tradicional
+<br>
 
-- POST   /api/registro                              Registro de usuario
 
-- POST   /api/logout                                Cierre de sesión
 
-- GET    /api/me                                    Datos del usuario autenticado
+**Autenticación y Sesión**
 
-- GET    /auth/google                               Redirección a Google OAuth
+* `GET /sanctum/csrf-cookie` — Inicializa el token CSRF.
 
+* `POST /api/login` — Autenticación con correo y contraseña.
 
+* `POST /api/registro` — Registro de cuenta nueva.
 
-Establecimientos (Aislados por establecimiento_id):
+* `POST /api/logout` — Cierre de sesión activo.
 
-- GET    /api/establecimientos                      Lista talleres del usuario
+* `GET /api/me` — Obtiene el perfil del usuario autenticado.
 
-- POST   /api/establecimientos                      Crea un nuevo taller
+* `GET /auth/google` — Inicia el flujo de autenticación con Google.
 
-- GET    /api/establecimientos/{id}                 Detalle del taller activo
 
-- PUT    /api/establecimientos/{id}                 Actualiza datos y horarios
 
-- DELETE /api/establecimientos/{id}                 Da de baja solo ese taller
+**Gestión de Establecimientos**
 
-- GET    /api/establecimientos/{id}/servicios       Lista servicios del taller
+* `GET /api/establecimientos` — Lista los talleres asociados al usuario.
 
-- POST   /api/establecimientos/{id}/servicios       Agrega servicio al catálogo
+* `POST /api/establecimientos` — Registra un nuevo establecimiento.
 
-- GET    /api/establecimientos/{id}/tecnicos        Lista técnicos vinculados
+* `GET /api/establecimientos/{id}` — Obtiene el detalle del taller activo.
 
-- POST   /api/establecimientos/{id}/tecnicos        Vincula técnico por correo
+* `PUT /api/establecimientos/{id}` — Actualiza información general y horarios.
 
+* `DELETE /api/establecimientos/{id}` — Da de baja únicamente el taller seleccionado.
 
+* `GET / POST /api/establecimientos/{id}/servicios` — Consulta y crea servicios.
 
+* `GET / POST /api/establecimientos/{id}/tecnicos` — Consulta y vincula técnicos.
 
 
-8. FLUJO DE TRABAJO CON GIT
 
---------------------------------------------------------------------------------
+</details>
 
-Para subir cambios a producción (despliegue automático en Vercel al hacer push
 
-a la rama main):
 
+---
 
 
-  git status
 
-  git add .
+<div align="center">
 
-  git commit -m "descripcion clara del cambio"
+  Desarrollado por el equipo de <b>RepairHub</b>
 
-  git push origin main
-
-
-
-================================================================================
+</div>
